@@ -1529,14 +1529,14 @@ PROJECTS = [
         "install": ["brew install netspeedy/tap/joflux"],
     },
     {
-        "name": "dry-dock",
+        "name": "drydock",
         "kicker": "DOCKER PRUNING",
         "accent": "#18A8FF",
         "lang": ("Bash", "gnubash", "#5cbf2e"),
         "body": "Keeps Docker from filling the disk on macOS build machines, pruning on a schedule "
         "that survives sleep.",
         "facts": [("BUILT IN", "Bash, with launchd"), ("SHIPS AS", "Homebrew tap")],
-        "install": ["brew install netspeedy/tap/dry-dock", "brew services start dry-dock"],
+        "install": ["brew install netspeedy/tap/drydock", "brew services start drydock"],
     },
 ]
 # A card is 600 wide inside an 8px transparent margin, so two side by side at 49% of the
