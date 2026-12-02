@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 616 352" role="img" aria-labelledby="title desc">
   <title id="title">s3ctl</title>
-  <desc id="desc">S3 provisioning. Provisions S3 buckets, each with its own IAM user and key scoped to that bucket alone, and plans every change first. Built in: Go. Ships as: Homebrew tap, signed APT repository and GHCR. Install: brew tap netspeedy/s3ctl, then brew install s3ctl.</desc>
+  <desc id="desc">S3 provisioning. Provisions S3 buckets, each with its own IAM user and key scoped to that bucket alone, and plans every change first. Built in: Go. Ships as: Homebrew tap, signed APT repository and GHCR. Install: brew install netspeedy/tap/s3ctl.</desc>
   <defs>
     <style>
       /* Inter and JetBrains Mono, SIL Open Font License 1.1, subset to the glyphs used here. */
@@ -55,6 +55,5 @@
   <text class="mono" x="34" y="220" font-size="10.5" letter-spacing="1.4" fill="#808D9E">BUILT IN</text><text class="sans" x="130" y="220" font-size="14.5" fill="#F1F5FA">Go</text>
   <text class="mono" x="34" y="244" font-size="10.5" letter-spacing="1.4" fill="#808D9E">SHIPS AS</text><text class="sans" x="130" y="244" font-size="14.5" fill="#F1F5FA">Homebrew tap, signed APT repository and GHCR</text>
   <rect x="34" y="258" width="548" height="60" rx="10" fill="#0A1019" stroke="#223047" />
-  <text class="mono" x="48" y="283" font-size="12.5" xml:space="preserve"><tspan fill="#1FC7FF">$</tspan><tspan fill="#F1F5FA"> brew tap netspeedy/s3ctl</tspan></text>
-  <text class="mono" x="48" y="303" font-size="12.5" xml:space="preserve"><tspan fill="#1FC7FF">$</tspan><tspan fill="#F1F5FA"> brew install s3ctl</tspan></text>
+  <text class="mono" x="48" y="293" font-size="12.5" xml:space="preserve"><tspan fill="#1FC7FF">$</tspan><tspan fill="#F1F5FA"> brew install netspeedy/tap/s3ctl</tspan></text>
 </svg>

@@ -1494,7 +1494,7 @@ PROJECTS = [
         "body": "Provisions S3 buckets, each with its own IAM user and key scoped to that bucket "
         "alone, and plans every change first.",
         "facts": [("BUILT IN", "Go"), ("SHIPS AS", "Homebrew tap, signed APT repository and GHCR")],
-        "install": ["brew tap netspeedy/s3ctl", "brew install s3ctl"],
+        "install": ["brew install netspeedy/tap/s3ctl"],
     },
     {
         "name": "s3mirror",
@@ -1505,7 +1505,7 @@ PROJECTS = [
         "changed objects, in parallel.",
         "facts": [("BUILT IN", "Python, with boto3"), ("SHIPS AS", "Homebrew tap and a GHCR "
                                                        "image")],
-        "install": ["brew tap netspeedy/s3mirror", "brew install s3mirror"],
+        "install": ["brew install netspeedy/tap/s3mirror"],
     },
     {
         "name": "zquota",
@@ -1516,7 +1516,7 @@ PROJECTS = [
         "can act on.",
         "facts": [("BUILT IN", "Python, standard library only"), ("SHIPS AS", "Homebrew tap, "
                                                                    "signed APT repository and pip")],
-        "install": ["brew tap netspeedy/zquota", "brew install zquota"],
+        "install": ["brew install netspeedy/tap/zquota"],
     },
     {
         "name": "joflux",
@@ -1526,7 +1526,7 @@ PROJECTS = [
         "body": "Moves a whole GitHub organisation into Forgejo or Codeberg in five stages, and "
         "never deletes the originals.",
         "facts": [("BUILT IN", "Python, standard library only"), ("SHIPS AS", "Homebrew tap")],
-        "install": ["brew tap netspeedy/joflux", "brew install joflux"],
+        "install": ["brew install netspeedy/tap/joflux"],
     },
 ]
 # A card is 600 wide inside an 8px transparent margin, so two side by side at 49% of the
@@ -1615,9 +1615,11 @@ def build_project(project: dict) -> str:
         f'  <rect x="{num(left)}" y="{num(sy)}" width="{num(inner)}" height="60" rx="10" '
         f'fill="{TERM_BODY}" stroke="{TERM_EDGE}" />'
     )
+    # One or two commands, centred in the box.
+    first = sy + 45 - 10 * len(project["install"])
     for k, command in enumerate(project["install"]):
         els.append(
-            f'  <text class="mono" x="{num(left + 14)}" y="{num(sy + 25 + 20 * k)}" '
+            f'  <text class="mono" x="{num(left + 14)}" y="{num(first + 20 * k)}" '
             f'font-size="12.5" xml:space="preserve"><tspan fill="{CYAN}">$</tspan>'
             f'<tspan fill="{INK}"> {esc(command)}</tspan></text>'
         )
