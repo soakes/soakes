@@ -1528,6 +1528,16 @@ PROJECTS = [
         "facts": [("BUILT IN", "Python, standard library only"), ("SHIPS AS", "Homebrew tap")],
         "install": ["brew install netspeedy/tap/joflux"],
     },
+    {
+        "name": "dry-dock",
+        "kicker": "DOCKER PRUNING",
+        "accent": "#18A8FF",
+        "lang": ("Bash", "gnubash", "#5cbf2e"),
+        "body": "Keeps Docker from filling the disk on macOS build machines, pruning on a schedule "
+        "that survives sleep.",
+        "facts": [("BUILT IN", "Bash, with launchd"), ("SHIPS AS", "Homebrew tap")],
+        "install": ["brew install netspeedy/tap/dry-dock"],
+    },
 ]
 # A card is 600 wide inside an 8px transparent margin, so two side by side at 49% of the
 # README's width leave an even gap between and below them.
