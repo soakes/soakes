@@ -53,20 +53,17 @@ A few public examples of the kind of tooling I like to build: practical, operato
 <p align="center">
   <a href="https://github.com/netspeedy/blackhole-threats"><img src="./assets/project-blackhole-threats.svg" width="49%" alt="blackhole-threats: network defence automation. Turns threat feeds into BGP blackhole routes through GoBGP. Built in Go; ships as a signed APT repository and a GHCR image." /></a>
   <a href="https://github.com/soakes/telegram-message-exporter"><img src="./assets/project-telegram-message-exporter.svg" width="49%" alt="telegram-message-exporter: chat recovery. Recovers deleted chats from the encrypted cache Telegram for macOS keeps on disk, entirely offline, and exports HTML, Markdown and CSV." /></a>
-  <a href="https://github.com/netspeedy/s3ctl"><img src="./assets/project-s3ctl.svg" width="49%" alt="s3ctl: S3 provisioning. Provisions S3 buckets, each with its own IAM user and key scoped to that bucket alone. Built in Go; install with brew tap netspeedy/s3ctl, then brew install s3ctl." /></a>
-  <a href="https://github.com/netspeedy/s3mirror"><img src="./assets/project-s3mirror.svg" width="49%" alt="s3mirror: bucket mirroring. Mirrors every bucket between S3-compatible endpoints, copying only new or changed objects. Built in Python; install with brew tap netspeedy/s3mirror, then brew install s3mirror." /></a>
-  <a href="https://github.com/netspeedy/zquota"><img src="./assets/project-zquota.svg" width="49%" alt="zquota: quota monitoring. Shows Z.ai quota use and exactly when each window resets. Built in Python; install with brew tap netspeedy/zquota, then brew install zquota." /></a>
-  <a href="https://github.com/netspeedy/joflux"><img src="./assets/project-joflux.svg" width="49%" alt="joflux: repository migration. Moves a whole GitHub organisation into Forgejo or Codeberg in five stages. Built in Python; install with brew tap netspeedy/joflux, then brew install joflux." /></a>
+  <a href="https://github.com/netspeedy/s3ctl"><img src="./assets/project-s3ctl.svg" width="49%" alt="s3ctl: S3 provisioning. Provisions S3 buckets, each with its own IAM user and key scoped to that bucket alone. Built in Go; install with brew install netspeedy/tap/s3ctl." /></a>
+  <a href="https://github.com/netspeedy/s3mirror"><img src="./assets/project-s3mirror.svg" width="49%" alt="s3mirror: bucket mirroring. Mirrors every bucket between S3-compatible endpoints, copying only new or changed objects. Built in Python; install with brew install netspeedy/tap/s3mirror." /></a>
+  <a href="https://github.com/netspeedy/zquota"><img src="./assets/project-zquota.svg" width="49%" alt="zquota: quota monitoring. Shows Z.ai quota use and exactly when each window resets. Built in Python; install with brew install netspeedy/tap/zquota." /></a>
+  <a href="https://github.com/netspeedy/joflux"><img src="./assets/project-joflux.svg" width="49%" alt="joflux: repository migration. Moves a whole GitHub organisation into Forgejo or Codeberg in five stages. Built in Python; install with brew install netspeedy/tap/joflux." /></a>
 </p>
 
 <div align="center">
 
-Each card opens its repository. Homebrew taps for the tools above:
+Each card opens its repository. The Homebrew tap for the tools above:
 
-[![homebrew-s3ctl](https://img.shields.io/badge/homebrew--s3ctl-FBB040?style=for-the-badge&logo=homebrew&logoColor=black)](https://github.com/netspeedy/homebrew-s3ctl)
-[![homebrew-s3mirror](https://img.shields.io/badge/homebrew--s3mirror-FBB040?style=for-the-badge&logo=homebrew&logoColor=black)](https://github.com/netspeedy/homebrew-s3mirror)
-[![homebrew-zquota](https://img.shields.io/badge/homebrew--zquota-FBB040?style=for-the-badge&logo=homebrew&logoColor=black)](https://github.com/netspeedy/homebrew-zquota)
-[![homebrew-joflux](https://img.shields.io/badge/homebrew--joflux-FBB040?style=for-the-badge&logo=homebrew&logoColor=black)](https://github.com/netspeedy/homebrew-joflux)
+[![homebrew-tap](https://img.shields.io/badge/homebrew--tap-FBB040?style=for-the-badge&logo=homebrew&logoColor=black)](https://github.com/netspeedy/homebrew-tap)
 
 </div>
 
