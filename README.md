@@ -57,7 +57,7 @@ A few public examples of the kind of tooling I like to build: practical, operato
   <a href="https://github.com/netspeedy/s3mirror"><img src="./assets/project-s3mirror.svg" width="49%" alt="s3mirror: bucket mirroring. Mirrors every bucket between S3-compatible endpoints, copying only new or changed objects. Built in Python; install with brew install netspeedy/tap/s3mirror." /></a>
   <a href="https://github.com/netspeedy/zquota"><img src="./assets/project-zquota.svg" width="49%" alt="zquota: quota monitoring. Shows Z.ai quota use and exactly when each window resets. Built in Python; install with brew install netspeedy/tap/zquota." /></a>
   <a href="https://github.com/netspeedy/joflux"><img src="./assets/project-joflux.svg" width="49%" alt="joflux: repository migration. Moves a whole GitHub organisation into Forgejo or Codeberg in five stages. Built in Python; install with brew install netspeedy/tap/joflux." /></a>
-  <a href="https://github.com/netspeedy/dry-dock"><img src="./assets/project-dry-dock.svg" width="49%" alt="dry-dock: Docker pruning. Keeps Docker from filling the disk on macOS build machines, pruning on a schedule that survives sleep. Built in Bash; install with brew install netspeedy/tap/dry-dock." /></a>
+  <a href="https://github.com/netspeedy/dry-dock"><img src="./assets/project-dry-dock.svg" width="49%" alt="dry-dock: Docker pruning. Keeps Docker from filling the disk on macOS build machines. Built in Bash; install with brew install netspeedy/tap/dry-dock, then brew services start dry-dock." /></a>
 </p>
 
 <div align="center">
