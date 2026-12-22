@@ -1563,7 +1563,7 @@ PROJECTS = [
         "body": "Keeps Docker from filling the disk on macOS build machines, pruning on a schedule "
         "that survives sleep.",
         "facts": [("BUILT IN", "Bash, with launchd"), ("SHIPS AS", "Homebrew tap")],
-        "install": ["brew install soakes/tap/drydock", "brew services start drydock"],
+        "install": ["brew install soakes/tap/drydock", "brew services start soakes/tap/drydock"],
     },
     {
         "name": "ansible-tools",
