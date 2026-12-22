@@ -1459,6 +1459,7 @@ def build_stack() -> str:
 
 # Project cards
 
+
 def vault_wheel(cx: float, cy: float) -> tuple[list[str], str]:
     """ansible-tools' mark, the vault door's wheel, copied from mark_symbol() in its
     scripts/readme/build_readme_hero.py and drawn at 22px across."""
