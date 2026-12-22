@@ -1459,9 +1459,36 @@ def build_stack() -> str:
 
 # Project cards
 
+
+def vault_wheel(cx: float, cy: float) -> tuple[list[str], str]:
+    """ansible-tools' mark, the vault door's wheel, copied from mark_symbol() in its
+    scripts/readme/build_readme_hero.py and drawn at 22px across."""
+    parts = ['<circle cx="32" cy="32" r="22" fill="none" stroke="url(#wheelG)" stroke-width="5" />']
+    for degrees in (-135.0, -45.0, 45.0, 135.0):
+        a = math.radians(degrees)
+        parts.append(
+            f'<path d="M32 32L{num(32 + 13 * math.cos(a))} {num(32 + 13 * math.sin(a))}" '
+            'stroke="#F4F8FF" stroke-width="4" stroke-linecap="round" opacity="0.92" />'
+            f'<circle cx="{num(32 + 14.5 * math.cos(a))}" cy="{num(32 + 14.5 * math.sin(a))}" '
+            'r="3.6" fill="#F4F8FF" />'
+        )
+    parts.append('<circle cx="32" cy="32" r="5.2" fill="#FFB300" />')
+    scale = 22 / 49
+    defs = gradient(
+        "linearGradient",
+        'id="wheelG" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse"',
+        [("0", "#9B8CFF", ""), ("1", "#3FE0A6", "")],
+    )
+    return defs, (
+        f'<g transform="translate({num(cx - 32 * scale)} {num(cy - 32 * scale)}) '
+        f'scale({scale:.4f})">{"".join(parts)}</g>'
+    )
+
+
 # One card per public project, linked from the README to its repository. The copy is from
-# soakes/cv data/cv.yml (public_site.projects), and the accent is the one each project's own
-# README hero uses.
+# soakes/cv data/cv.yml (public_site.projects), and ansible-tools' from its README; the accent is
+# the one each project's own README hero uses. The disc top right shows the language, or the
+# project's own mark where it has one.
 PROJECTS = [
     {
         "name": "blackhole-threats",
@@ -1516,7 +1543,7 @@ PROJECTS = [
         "can act on.",
         "facts": [("BUILT IN", "Python, standard library only"), ("SHIPS AS", "Homebrew tap, "
                                                                    "signed APT repository and pip")],
-        "install": ["brew install netspeedy/tap/zquota"],
+        "install": ["brew install soakes/tap/zquota"],
     },
     {
         "name": "joflux",
@@ -1536,7 +1563,20 @@ PROJECTS = [
         "body": "Keeps Docker from filling the disk on macOS build machines, pruning on a schedule "
         "that survives sleep.",
         "facts": [("BUILT IN", "Bash, with launchd"), ("SHIPS AS", "Homebrew tap")],
-        "install": ["brew install netspeedy/tap/drydock", "brew services start drydock"],
+        "install": ["brew install soakes/tap/drydock", "brew services start drydock"],
+    },
+    {
+        "name": "ansible-tools",
+        "kicker": "ANSIBLE VAULT HELPERS",
+        "accent": "#9B8CFF",
+        "mark": vault_wheel,
+        "body": "avv prints a vars file with each inline !vault value decrypted, and avs sets one "
+        "in place without an editor.",
+        "facts": [
+            ("BUILT IN", "Python, with ruamel.yaml"),
+            ("SHIPS AS", "Homebrew tap and release wheels"),
+        ],
+        "install": ["brew install soakes/tap/ansible-tools"],
     },
 ]
 # A card is 600 wide inside an 8px transparent margin, so two side by side at 49% of the
@@ -1562,9 +1602,18 @@ def build_project(project: dict) -> str:
         f'r="{num(rng.choice([0.55, 0.7, 0.85, 1.0]))}" opacity="{rng.uniform(0.15, 0.5):.2f}" />'
         for _ in range(26)
     )
-    label, slug, colour = project["lang"]
     lx, ly = m + w - CARD_PAD - 20, m + 44
-    scale = 20 * (1.25 if slug == "go" else 0.95) / 24
+    if "mark" in project:
+        mark_defs, icon = project["mark"](lx, ly)
+        label, colour = project["name"], accent
+    else:
+        label, slug, colour = project["lang"]
+        scale = 20 * (1.25 if slug == "go" else 0.95) / 24
+        mark_defs = []
+        icon = (
+            f'<path transform="translate({num(lx - 12 * scale)} {num(ly - 12 * scale)}) '
+            f'scale({scale:.4f})" d="{icon_paths()[slug]}" fill="{colour}" />'
+        )
     defs = [
         *copy_defs(),
         *gradient(
@@ -1585,6 +1634,7 @@ def build_project(project: dict) -> str:
         ),
         f'    <clipPath id="card"><rect x="{num(m)}" y="{num(m)}" width="{num(w)}" '
         f'height="{num(h)}" rx="18" /></clipPath>',
+        *mark_defs,
     ]
     els = [
         '  <g clip-path="url(#card)">',
@@ -1599,9 +1649,7 @@ def build_project(project: dict) -> str:
         f'height="{num(h - 1.5)}" rx="17.5" fill="none" stroke="#1A2638" stroke-width="1.5" />',
         *pill(m + 28, project["kicker"], x=left, dot=accent, live=False),
         f'  <g><title>{esc(label)}</title><circle cx="{num(lx)}" cy="{num(ly)}" r="20" '
-        f'fill="#0C1422" stroke="{colour}" stroke-opacity="0.55" stroke-width="1.2" />'
-        f'<path transform="translate({num(lx - 12 * scale)} {num(ly - 12 * scale)}) '
-        f'scale({scale:.4f})" d="{icon_paths()[slug]}" fill="{colour}" /></g>',
+        f'fill="#0C1422" stroke="{colour}" stroke-opacity="0.55" stroke-width="1.2" />{icon}</g>',
         f'  <text class="sans" x="{num(left - 1)}" y="{num(m + 110)}" font-size="34" '
         f'font-weight="800" letter-spacing="-1" fill="url(#nameG)">{esc(project["name"])}</text>',
         *[
