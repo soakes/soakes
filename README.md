@@ -55,16 +55,19 @@ A few public examples of the kind of tooling I like to build: practical, operato
   <a href="https://github.com/soakes/telegram-message-exporter"><img src="./assets/project-telegram-message-exporter.svg" width="49%" alt="telegram-message-exporter: chat recovery. Recovers deleted chats from the encrypted cache Telegram for macOS keeps on disk, entirely offline, and exports HTML, Markdown and CSV." /></a>
   <a href="https://github.com/netspeedy/s3ctl"><img src="./assets/project-s3ctl.svg" width="49%" alt="s3ctl: S3 provisioning. Provisions S3 buckets, each with its own IAM user and key scoped to that bucket alone. Built in Go; install with brew install netspeedy/tap/s3ctl." /></a>
   <a href="https://github.com/netspeedy/s3mirror"><img src="./assets/project-s3mirror.svg" width="49%" alt="s3mirror: bucket mirroring. Mirrors every bucket between S3-compatible endpoints, copying only new or changed objects. Built in Python; install with brew install netspeedy/tap/s3mirror." /></a>
-  <a href="https://github.com/netspeedy/zquota"><img src="./assets/project-zquota.svg" width="49%" alt="zquota: quota monitoring. Shows Z.ai quota use and exactly when each window resets. Built in Python; install with brew install netspeedy/tap/zquota." /></a>
+  <a href="https://github.com/soakes/zquota"><img src="./assets/project-zquota.svg" width="49%" alt="zquota: quota monitoring. Shows Z.ai quota use and exactly when each window resets. Built in Python; install with brew install soakes/tap/zquota." /></a>
   <a href="https://github.com/netspeedy/joflux"><img src="./assets/project-joflux.svg" width="49%" alt="joflux: repository migration. Moves a whole GitHub organisation into Forgejo or Codeberg in five stages. Built in Python; install with brew install netspeedy/tap/joflux." /></a>
-  <a href="https://github.com/netspeedy/drydock"><img src="./assets/project-drydock.svg" width="49%" alt="drydock: Docker pruning. Keeps Docker from filling the disk on macOS build machines. Built in Bash; install with brew install netspeedy/tap/drydock, then brew services start drydock." /></a>
+  <a href="https://github.com/soakes/drydock"><img src="./assets/project-drydock.svg" width="49%" alt="drydock: Docker pruning. Keeps Docker from filling the disk on macOS build machines. Built in Bash; install with brew install soakes/tap/drydock, then brew services start drydock." /></a>
+  <a href="https://github.com/soakes/ansible-tools"><img src="./assets/project-ansible-tools.svg" width="49%" alt="ansible-tools: Ansible Vault helpers. avv prints a vars file with each inline !vault value decrypted, and avs sets one in place without an editor. Built in Python; install with brew install soakes/tap/ansible-tools." /></a>
 </p>
 
 <div align="center">
 
-Each card opens its repository. The Homebrew tap for the tools above:
+Each card opens its repository. s3ctl, s3mirror and joflux install from the netspeedy tap,<br />
+and zquota, drydock and ansible-tools from mine:
 
-[![homebrew-tap](https://img.shields.io/badge/homebrew--tap-FBB040?style=for-the-badge&logo=homebrew&logoColor=black)](https://github.com/netspeedy/homebrew-tap)
+[![netspeedy/tap](https://img.shields.io/badge/netspeedy%2Ftap-FBB040?style=for-the-badge&logo=homebrew&logoColor=black)](https://github.com/netspeedy/homebrew-tap)
+[![soakes/tap](https://img.shields.io/badge/soakes%2Ftap-FBB040?style=for-the-badge&logo=homebrew&logoColor=black)](https://github.com/soakes/homebrew-tap)
 
 </div>
 
